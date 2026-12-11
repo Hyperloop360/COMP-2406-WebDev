@@ -1,0 +1,17 @@
+include header
+main
+  //- A normal HTML form: pressing "Sign in" POSTs to /login. On failure the server re-renders this page with an error.
+  form#loginForm(method="post", action="/login")
+    h1 Sign In
+    if error
+      p.message#loginError= error
+    label(for="username") Username:
+    input#username(type="text", name="username", value=username, required, autofocus)
+    label(for="password") Password:
+    input#password(type="password", name="password", required)
+    button.primary#signInBtn(type="submit") Sign in
+    p.formNote Don't have an account?
+      |  
+      a(href="/register") Register here
+      |  to create one.
+include footer

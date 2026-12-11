@@ -1,0 +1,39 @@
+include header
+main
+  h1 Profile
+  section.admin-section
+    h2 Account Details
+    //- The password fields are visually hidden (type=password). userProfile.js sends them to PUT /users/:uID.
+    .fieldGrid(data-user-id=profile._id)
+      label(for="profileUsername") Username
+      input#profileUsername(type="text", value=profile.username, autocomplete="off")
+      label(for="profilePassword") Password
+      input#profilePassword(type="password", value=profile.password, autocomplete="new-password")
+      label(for="profileConfirm") Confirm Password
+      input#profileConfirm(type="password", value=profile.password, autocomplete="new-password")
+    button#saveProfileBtn.primary(type="button") Save Changes
+
+  section.admin-section
+    h2 Submitted Applications
+    if applications.length === 0
+      p.muted#noApplications No applications have been submitted yet.
+    else
+      .tableScroll.tall
+        table#profileApplications
+          thead
+            tr
+              th Application ID
+              th Pet Name
+              th Pet Type
+              th Pet Breed
+              th Status
+          tbody
+            each application in applications
+              tr
+                td= application._id
+                td= application.petName
+                td= application.petType
+                td= application.petBreed
+                td
+                  span.status-badge(class="status-" + application.status.toLowerCase())= application.status
+include footer
