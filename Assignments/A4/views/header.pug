@@ -1,0 +1,26 @@
+//- Common header partial: everything from the doctype up to the end of the banner/navigation.
+//- Variables (passed in by the server): title, active (nav key), css (extra stylesheets), user (the logged-in
+//- user or null - decides which navigation links are shown).
+//- The <html> and <body> tags are written as raw HTML because they stay open until footer.pug.
+- const navLinks = []
+- navLinks.push({ key: 'home', href: '/', text: 'Home' })
+- if (user) navLinks.push({ key: 'browse', href: '/browse', text: 'Browse Pets' })
+- navLinks.push({ key: 'about', href: '/about', text: 'About Us' })
+- if (user && user.admin) navLinks.push({ key: 'shelters', href: '/admin/shelters', text: 'Shelters' }, { key: 'applications', href: '/admin/applications', text: 'Applications' }, { key: 'users', href: '/admin/users', text: 'Users' })
+- if (user) navLinks.push({ key: 'profile', href: '/users/' + user.id, text: 'Profile' }, { key: 'logout', href: '/logout', text: 'Logout (' + user.username + ')' })
+- else navLinks.push({ key: 'login', href: '/login', text: 'Login' })
+doctype html
+| <html lang="en">
+head
+  meta(charset="UTF-8")
+  meta(name="viewport", content="width=device-width, initial-scale=1")
+  title= title
+  link(rel="stylesheet", href="/css/styles.css")
+  each sheet in (css || [])
+    link(rel="stylesheet", href="/css/" + sheet)
+| <body>
+header
+  img(src="/images/banner.jpg", alt="center name banner")
+  nav
+    each link in navLinks
+      a(href=link.href, class=(link.key === active ? "active" : undefined))= link.text

@@ -1,0 +1,17 @@
+{
+  "name": "new-home-animal-rescue",
+  "version": "4.0.0",
+  "description": "COMP2406 Assignment 4 - MongoDB and Sessions (Express & PUG animal rescue site)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node initialization/initializeDatabase.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mongodb": "^7.10.0",
+    "multer": "^2.5.0",
+    "pug": "^3.0.4"
+  }
+}

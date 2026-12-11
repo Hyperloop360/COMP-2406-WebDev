@@ -1,0 +1,53 @@
+include header
+//- Cards in the details area: [label, field name]. applications.js fills each field in when a View button is pressed.
+- const detailCards = [{ title: 'Application Information', fields: [['Application ID', 'applicationId'], ['Date Submitted', 'dateSubmitted'], ['Status', 'status'], ['Pet ID', 'petId'], ['Shelter ID', 'shelterId'], ['User ID', 'user']] }, { title: 'Pet Requested', pet: true, fields: [['Name', 'petName'], ['Type', 'petType'], ['Breed', 'petBreed'], ['Age', 'petAge'], ['Days at Shelter', 'petDays']] }, { title: 'Applicant Information', fields: [['Name', 'name'], ['Email', 'email'], ['Phone', 'phone'], ['Address', 'address']] }, { title: 'Household Details', fields: [['Number of Residents', 'residents'], ['Current Pets', 'currentPets'], ['Experience Level', 'experience'], ['Pet Location', 'location']] }]
+main
+  h1 Submitted Applications
+  p#message.message
+  section#tableWrapper
+    table#applicationsTable
+      thead
+        tr
+          th Date Submitted
+          th Application ID
+          th Shelter ID
+          th Pet ID
+          th Pet Type
+          th Status
+      tbody#applicationsBody
+        if applications.length === 0
+          tr
+            td.empty-row(colspan="6") No applications have been submitted yet.
+        else
+          each app in applications
+            tr
+              td= app.dateSubmitted
+              td
+                span= app._id
+                button.view-button(type="button", data-id=app._id) View
+              td= app.shelterId
+              td= app.petId
+              td= app.petType
+              td
+                select.status-select(class="status-" + app.status.toLowerCase(), data-id=app._id, data-status=app.status)
+                  each status in statuses
+                    option(value=status, selected=(status === app.status))= status
+
+  //- Details of the application being viewed (hidden until a View button is pressed)
+  section#applicationDetails(hidden)
+    h2 Details for Application #[span#detailsId]
+    p#detailsMessage.details-message
+    #detailsGrid.details-grid(hidden)
+      each card in detailCards
+        .card.details-card(class=(card.pet ? "pet-card-details" : undefined))
+          h3= card.title
+          if card.pet
+            img#detailsPetImage.details-pet-image(src="/images/unknownPet.jpg", alt="Requested pet")
+          each field in card.fields
+            p
+              strong #{field[0]}: 
+              if field[1] === 'status'
+                span.status-badge(data-field=field[1])
+              else
+                span(data-field=field[1])
+include footer

@@ -1,0 +1,50 @@
+/* Paws & Claws - styles for the Shelters and Shelter Information admin pages (uses variables from styles.css) */
+
+.admin-section { background: white; border-radius: 10px; padding: 20px; margin: 15px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.15); text-align: left; }
+.admin-section h2 { margin-top: 0; padding-bottom: 6px; border-bottom: 2px solid var(--main); }
+.backLink { text-align: left; }
+.muted { color: #666; }
+
+/* Label / input grid */
+.fieldGrid { display: grid; grid-template-columns: 150px 1fr; gap: 10px 12px; align-items: center; margin-bottom: 15px; }
+.fieldGrid label { font-weight: bold; }
+.fieldGrid label[for="petHealth"] { align-self: start; padding-top: 8px; }
+.fieldGrid input, .fieldGrid select, .fieldGrid textarea { width: 100%; font-size: 1rem; font-family: inherit; padding: 8px; border: 1px solid #aaa; border-radius: 6px; }
+.fieldGrid input:focus, .fieldGrid select:focus, .fieldGrid textarea:focus { outline: none; border-color: var(--accent); background: #fff8ee; }
+.fieldGrid input[readonly] { background: #eef1f1; color: #555; }
+
+/* Shelter list */
+#shelterList, #userList { display: block; list-style: none; padding: 0; margin: 0 0 10px; }
+#shelterList li, #userList li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #e0e6e6; }
+#shelterList li:hover, #userList li:hover { background: var(--light); }
+#shelterList a, #userList a { font-weight: bold; color: var(--dark); }
+#shelterList .muted { flex: 1; }
+#userList .spacer { flex: 1; }
+
+/* Remove icon buttons */
+button.iconButton { background: transparent; padding: 4px; border-radius: 6px; line-height: 0; }
+button.iconButton:hover:not(:disabled) { background: #fcd5d5; }
+button.iconButton img { width: 22px; height: 22px; }
+
+/* Table of pets: limited height so a scroll bar appears with many pets */
+.tableScroll { max-height: 260px; overflow-y: auto; border: 1px solid #e0e6e6; border-radius: 6px; margin-bottom: 12px; }
+#petTable { border-spacing: 0; border-collapse: collapse; width: 100%; }
+#petTable th { position: sticky; top: 0; background: var(--main); color: white; padding: 10px; text-align: left; }
+#petTable td { padding: 8px 10px; border-bottom: 1px solid #e0e6e6; }
+.petRow { cursor: pointer; }
+.petRow:hover { background: var(--light); }
+.petRow.selected, .petRow.selected:hover { background: #b9dcd8; font-weight: bold; }
+
+/* Pet details: fields on the left, image on the right */
+.detailsLayout { display: flex; gap: 20px; flex-wrap: wrap; }
+.detailsLayout .fieldGrid { flex: 1 1 380px; }
+.imageBox { flex: 0 0 200px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.imageBox img { width: 180px; height: 180px; object-fit: cover; border-radius: 10px; }
+.imageBox input[type="text"] { width: 100%; font-size: 0.85rem; padding: 6px; border: 1px solid #aaa; border-radius: 6px; background: #eef1f1; color: #555; text-align: center; }
+.buttonRow { display: flex; gap: 10px; }
+
+/* Profile page: table of the user's applications */
+.tableScroll.tall { max-height: 400px; }
+#profileApplications { border-spacing: 0; border-collapse: collapse; width: 100%; }
+#profileApplications th { position: sticky; top: 0; background: var(--main); color: white; padding: 10px; text-align: left; }
+#profileApplications td { padding: 8px 10px; border-bottom: 1px solid #e0e6e6; overflow-wrap: anywhere; }

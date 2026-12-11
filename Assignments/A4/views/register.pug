@@ -1,0 +1,17 @@
+include header
+main
+  //- Same look as login.pug. A successful registration logs the new user in and goes to the home page.
+  form#registerForm(method="post", action="/register")
+    h1 Create an Account
+    if error
+      p.message#registerError= error
+    label(for="username") Username:
+    input#username(type="text", name="username", value=username, required, autofocus)
+    label(for="password") Password:
+    input#password(type="password", name="password", required)
+    button.primary#registerBtn(type="submit") Register
+    p.formNote Already have an account?
+      |  
+      a(href="/login") Sign in
+      |  instead.
+include footer

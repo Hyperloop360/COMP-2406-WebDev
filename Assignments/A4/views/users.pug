@@ -1,0 +1,15 @@
+include header
+main
+  h1 Users
+  section.admin-section
+    h2 All Users
+    //- The users are rendered by the server (nothing is requested on page load)
+    p#noUsers(hidden=users.length > 0) No users yet.
+    ul#userList
+      each u in users
+        li
+          a(href="/users/" + encodeURIComponent(u._id))= u.username
+          span.spacer
+          button.iconButton.removeUser(type="button", title="Remove " + u.username, data-id=u._id, data-name=u.username)
+            img(src="/images/remove.svg", alt="Remove " + u.username)
+include footer
