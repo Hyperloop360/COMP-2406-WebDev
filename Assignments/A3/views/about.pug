@@ -1,0 +1,21 @@
+include header
+main
+  h1 Our Mission
+  p#mission= mission
+  img.wide(src="/images/whyAdopt.jpg", alt="Happy adopted pets")
+  h1 Our Team
+  h2#teamDescription= teamDescription
+  section#team
+    each member in team
+      .card
+        h3= member.name
+        p
+          strong Role:
+          |  #{member.role}
+        p
+          strong Experience:
+          |  #{member.experience}
+        p
+          strong Qualifications:
+          |  #{member.qualifications}
+include footer

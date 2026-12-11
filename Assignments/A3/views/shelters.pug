@@ -1,0 +1,27 @@
+include header
+main
+  h1 Shelters
+  section.admin-section
+    h2 All Shelters
+    //- The shelters are rendered by the server (nothing is requested on page load)
+    if shelters.length === 0
+      p No shelters yet.
+    ul#shelterList
+      each shelter in shelters
+        li
+          a(href="/admin/shelters/" + encodeURIComponent(shelter.id))= shelter.name
+          span.muted  (#{shelter.city}, #{shelter.petCount} #{shelter.petCount === 1 ? "pet" : "pets"})
+          button.iconButton.removeShelter(type="button", title="Remove " + shelter.name, data-id=shelter.id, data-name=shelter.name)
+            img(src="/images/remove.svg", alt="Remove " + shelter.name)
+
+  section.admin-section
+    h2 Add a New Shelter
+    .fieldGrid
+      label(for="newName") Name
+      input#newName(type="text")
+      label(for="newCity") City
+      input#newCity(type="text")
+      label(for="newFee") Processing Fee ($)
+      input#newFee(type="text", inputmode="decimal")
+    button#addShelterBtn.primary(type="button") Add Shelter
+include footer

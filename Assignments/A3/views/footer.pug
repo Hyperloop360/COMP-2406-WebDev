@@ -1,0 +1,7 @@
+//- Common footer partial: footer, the page's scripts (variable: scripts) and the closing tags.
+footer
+  hr
+  p &copy; 2026 Paws &amp; Claws | Open Your Heart, Change a Life
+each file in (scripts || [])
+  script(src="/js/" + file)
+| </body></html>

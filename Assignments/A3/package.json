@@ -1,0 +1,8 @@
+{
+  "name": "new-home-animal-rescue",
+  "version": "3.0.0",
+  "description": "COMP2406 Assignment 3 - Express & PUG animal rescue site",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2", "multer": "^2.0.2", "pug": "^3.0.3" }
+}

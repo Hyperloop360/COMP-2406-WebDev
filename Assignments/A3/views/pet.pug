@@ -1,0 +1,22 @@
+include header
+main
+  #petDetails.card.petDetails
+    img(src="/" + pet.image, alt=pet.name)
+    h1= pet.name
+    p #{pet.age} year old #{pet.breed} (#{pet.type})
+    p
+      strong Health:
+      |  #{pet.health}
+    p
+      strong Traits:
+      |  #{pet.traits.join(", ")}
+    p #{pet.daysAtShelter} Days at Shelter
+    p#views Views: #{pet.views}
+    p Adoption Fee: $#{pet.adoptionFee}
+    p Processing Fee: $#{shelter.processingFee}
+    p
+      strong Total: $#{total}
+    a#applyBtn.button.primary(href=`/apply?petId=${encodeURIComponent(pet.id)}&shelterId=${encodeURIComponent(shelter.id)}`) Apply to Adopt this Pet
+    p
+      a(href=backHref) &larr; Back to Browsing
+include footer

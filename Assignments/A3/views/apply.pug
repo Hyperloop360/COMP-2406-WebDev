@@ -1,0 +1,61 @@
+include header
+main
+  //- The pet/shelter ids are handed to apply.js through data attributes
+  form#applyForm(data-pet-id=pet.id, data-shelter-id=shelter.id)
+    #petInfo
+      h1 Application for #{pet.name}
+      p #{pet.breed} (#{pet.type})
+      p Adoption Fee: $#{pet.adoptionFee}
+      p Processing Fee: $#{shelter.processingFee}
+      p
+        strong Total: $#{total}
+
+    h2 Your Information
+    label(for="name") Full Name:
+    input#name(type="text", required)
+    label(for="email") Email:
+    input#email(type="email", required)
+    label(for="phone") Phone Number:
+    input#phone(type="tel", pattern="1? ?\\([0-9]{3}\\) ?[0-9]{3}-[0-9]{4}", placeholder="1 (xxx) xxx-xxxx", required)
+    label(for="address") Home Address:
+    input#address(type="text", required)
+    label(for="resNum") Number of Residents in the Home:
+    input#resNum(type="number", min="1", required)
+
+    h2 Current Pets in Your Home
+    textarea#ownedPets(rows="3", placeholder="List other pets that you have (species, age, health)")
+
+    h2 Pet Experience
+    label(for="pastExp") Do you have experience with this kind of pet?
+    select#pastExp
+      option(value="None") None
+      option(value="Some") Some
+      option(value="Extensive") Extensive
+    label(for="liveArea") Where will this pet primarily live?
+    select#liveArea
+      option(value="Indoor") Indoor
+      option(value="Outdoor") Outdoor
+      option(value="Both") Both
+
+    h2 Support Us
+    label(for="support") Optional donation:
+    select#support
+      option(value="0") $0
+      option(value="10") $10
+      option(value="25") $25
+      option(value="50") $50
+
+    .check
+      input#careAgg(type="checkbox")
+      label(for="careAgg") I agree to provide proper care, food, shelter and medical attention for the pet.
+    .check
+      input#guarAgg(type="checkbox")
+      label(for="guarAgg") I understand that the application does not guarantee adoption.
+    p#submitError.message
+    button#submitBtn.primary(type="button", disabled) Submit Application
+
+  #thanks.card(hidden)
+    h1 Application Submitted!
+    p Thank you for applying to adopt #{pet.name}. Your application will be reviewed and we will contact you soon.
+    a.button.primary(href="/") Return to Home
+include footer

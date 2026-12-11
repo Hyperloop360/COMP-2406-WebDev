@@ -1,0 +1,84 @@
+include header
+main
+  p.backLink
+    a(href="/admin/shelters") &larr; Back to Shelters
+  h1 #{shelter.name}
+
+  //- 1. Shelter information
+  section.admin-section
+    h2 Shelter Information
+    .fieldGrid
+      label(for="shelterId") ID
+      input#shelterId(type="text", value=shelter.id)
+      label(for="shelterName") Name
+      input#shelterName(type="text", value=shelter.name)
+      label(for="shelterCity") City
+      input#shelterCity(type="text", value=shelter.city)
+      label(for="shelterFee") Processing Fee ($)
+      input#shelterFee(type="text", inputmode="decimal", value=shelter.processingFee)
+    button#saveShelterBtn.primary(type="button") Save Changes
+
+  //- 2. List of pets (rendered by the server)
+  section.admin-section
+    h2 List of Pets
+    .tableScroll
+      table#petTable
+        thead
+          tr
+            th ID
+            th Name
+            th Type
+            th Adoption Fee
+            th Days at Shelter
+            th
+        tbody
+          each pet in shelter.pets
+            tr.petRow(data-id=pet.id)
+              td.c-id= pet.id
+              td.c-name= pet.name
+              td.c-type= pet.type
+              td.c-fee= "$" + pet.adoptionFee
+              td.c-days= pet.daysAtShelter
+              td
+                button.iconButton.removePet(type="button", title="Remove " + pet.name, data-id=pet.id)
+                  img(src="/images/remove.svg", alt="Remove " + pet.name)
+    p#noPets.muted(hidden=shelter.pets.length > 0) This shelter has no pets.
+    button#newPetBtn(type="button") New Pet
+
+  //- 3. Pet details (hidden until a pet is selected or "New Pet" is pressed)
+  section#petDetails.admin-section(hidden)
+    h2#petDetailsTitle Pet Details
+    .detailsLayout
+      .fieldGrid
+        label(for="petId") ID
+        input#petId(type="text", readonly)
+        label(for="petType") Type
+        select#petType
+          each type in petTypes
+            option(value=type)= type
+        label(for="petName") Name
+        input#petName(type="text")
+        label(for="petBreed") Breed
+        input#petBreed(type="text")
+        label(for="petAge") Age
+        input#petAge(type="number", min="0", step="any")
+        label(for="petFee") Adoption Fee ($)
+        input#petFee(type="number", min="0", step="any")
+        label(for="petHealth") Health
+        textarea#petHealth(rows="3")
+        label(for="petTraits") Traits
+        input#petTraits(type="text", placeholder="Friendly, Energetic, Good with kids")
+      .imageBox
+        img#petImage(src="/" + defaultImage, alt="Pet image")
+        input#petImageName(type="text", readonly)
+        input#petImageInput(type="file", accept="image/*", hidden)
+        button#chooseImageBtn(type="button") Choose New Image
+    .buttonRow
+      button#savePetBtn.primary(type="button") Save Changes
+      button#cancelPetBtn(type="button") Cancel
+
+//- Data for shelterInfo.js
+script.
+  const shelter = !{toJSON(shelter)};
+  const DEFAULT_IMAGE = !{toJSON(defaultImage)};
+include footer

@@ -1,0 +1,21 @@
+include header
+main
+  h1 Select a Shelter
+  //- The shelters come from the server; the selected one is only set when returning from a pet page
+  select#location
+    option(value="") -- Select a shelter --
+    each s in shelters
+      option(value=s.id, selected=(initialShelter && initialShelter.id === s.id))= `${s.name} - ${s.city}`
+  p#message.message
+  #typeButtons(hidden)
+    button(type="button", data-category="All") All
+    button(type="button", data-category="Cats") Cats
+    button(type="button", data-category="Dogs") Dogs
+    button(type="button", data-category="Birds") Birds
+    button(type="button", data-category="Reptiles") Reptiles
+    button(type="button", data-category="Other") Other
+  section#pets
+//- Data for browse.js (null unless a shelter is preselected)
+script.
+  const initialShelter = !{toJSON(initialShelter)};
+include footer
